@@ -1,9 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import axios from "axios";
 import "./patientauth.css";
 
 export default function AuthPage() {
 
+  const navigate = useNavigate();
   const [isActive, setIsActive] = useState(false);
 
   const [loginData, setLoginData] = useState({
@@ -37,23 +40,23 @@ export default function AuthPage() {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-
+  
     try {
-
+  
       const res = await axios.post(
         "http://localhost:4444/doctors/login",
         loginData,
         { withCredentials: true }
       );
-
+  
       alert("Login Successful");
-
-      console.log(res.data);
-
+  
+      navigate("/doctor-dashboard");   // ✅ redirect to dashboard
+  
     } catch (error) {
-
+  
       alert(error.response?.data?.message || "Login Failed");
-
+  
     }
   };
 
@@ -64,7 +67,8 @@ export default function AuthPage() {
 
       const res = await axios.post(
         "http://localhost:4444/doctors/signup",
-        signupData
+        signupData,
+        {withCredentials:true}
       );
 
       alert("Signup Successful");
@@ -116,7 +120,7 @@ export default function AuthPage() {
             />
 
             <input
-              type="int"
+              type="tel"
               name="phone"
               placeholder="Phone Number"
               onChange={handleSignupChange}
